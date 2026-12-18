@@ -85,10 +85,10 @@ func NewServer(cfg ServerConfig) (*Server, error) {
 	}
 
 	addrs := AgentDirectory{
-		FactPulse:  envOrDefault("FACTPULSE_AGENT_ADDR", "agent1qfactpulselocalpendingwindow000000000000000000000000"),
-		ShieldGate: envOrDefault("SHIELDGATE_AGENT_ADDR", "agent1qshieldgatelocalpendingwindow00000000000000000000000"),
-		DealCard:   envOrDefault("DEALCARD_AGENT_ADDR", "agent1qdealcardlocalpendingwindow0000000000000000000000000"),
-		PactBroker: envOrDefault("PACTBROKER_AGENT_ADDR", "agent1qpactbrokerlocalpendingwindow00000000000000000000000"),
+		FactPulse:  envOrDefault("FACTPULSE_AGENT_ADDR", "agent1qgs7sjj83qkddfgw5c4qy4crkrnrspt74jxwpl29qjduq85faqnsq5nvfc9"),
+		ShieldGate: envOrDefault("SHIELDGATE_AGENT_ADDR", "agent1qtjsnpn4f9s8zs6n862scrkw0mn7yrg87m4j6p9qqy35ju8zgnakjqksv9s"),
+		DealCard:   envOrDefault("DEALCARD_AGENT_ADDR", "agent1qfpckqp7pmnkpfvmg2ry438w8wjt7auppgytwzxt2d8fqpd70qepzfau0fa"),
+		PactBroker: envOrDefault("PACTBROKER_AGENT_ADDR", "agent1qdyp670jnf0qhx6ydygmamx4w2wgvv2hxctrjlx92cj4khd32qdgyle7yza"),
 	}
 
 	limiter := guard.NewLimiter(cfg.RateLimitPerMin, cfg.DailyLLMCallCap)

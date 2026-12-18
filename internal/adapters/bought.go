@@ -534,14 +534,29 @@ func deriveDynamicOptionMetrics(src BoughtCreation, tr NodeTrace, verifiedAndSaf
 	label := tr.ListingName
 	action, _ := tr.Firewall.StructuredData["action"].(string)
 	asset, _ := tr.Firewall.StructuredData["asset"].(string)
-	if verifiedAndSafe && action != "" && action != "HOLD" && action != "QUARANTINE_HOLD" {
-		if asset != "" && asset != "GENERAL" && asset != "MULTI_ASSET" {
+	action = strings.TrimSpace(action)
+	asset = strings.TrimSpace(asset)
+	if verifiedAndSafe && isCleanBadgeToken(action, 18) && action != "HOLD" && action != "QUARANTINE_HOLD" {
+		if isCleanBadgeToken(asset, 18) && asset != "GENERAL" && asset != "MULTI_ASSET" {
 			label = fmt.Sprintf("%s [%s %s]", tr.ListingName, action, asset)
 		} else {
 			label = fmt.Sprintf("%s [%s]", tr.ListingName, action)
 		}
 	}
 	return wp, pm, dd, label
+}
+
+func isCleanBadgeToken(s string, maxLen int) bool {
+	if len(s) == 0 || len(s) > maxLen {
+		return false
+	}
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if !((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.' || c == '/') {
+			return false
+		}
+	}
+	return true
 }
 
 func asFloat(v any) (float64, bool) {
