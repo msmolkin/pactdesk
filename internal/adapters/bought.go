@@ -141,7 +141,7 @@ func NewBroker(configPath, localBaseURL, brokerAddress string, shield *shieldgat
 		shield:          shield,
 		verifier:        verifier,
 		cards:           cards,
-		httpClient:      &http.Client{Timeout: 7 * time.Second},
+		httpClient:      &http.Client{Timeout: 22 * time.Second},
 		runsByID:        make(map[string]ClearinghouseRun, 128),
 		runsOrder:       make([]string, 0, 128),
 	}
@@ -575,7 +575,7 @@ func (b *Broker) invokeAndVerifyCreation(parentCtx context.Context, c BoughtCrea
 		rawReply = c.FallbackSummary
 	} else if strings.HasPrefix(targetEndpoint, "uagent://") || (targetEndpoint == "" && strings.HasPrefix(strings.TrimSpace(c.AgentAddress), "agent1q")) {
 		transportUsed = "Fetch-uAgents-ChatProtocol/v0.3"
-		callCtx, cancel := context.WithTimeout(parentCtx, 7500*time.Millisecond)
+		callCtx, cancel := context.WithTimeout(parentCtx, 18500*time.Millisecond)
 		reply, err := b.callUAgentCreation(callCtx, c, prompt)
 		cancel()
 		if err == nil && strings.TrimSpace(reply) != "" {
@@ -678,7 +678,7 @@ func (b *Broker) callUAgentCreation(ctx context.Context, c BoughtCreation, promp
 		"target_address":    addr,
 		"prompt":            prompt,
 		"endpoint_override": endpointOverride,
-		"timeout_sec":       6.5,
+		"timeout_sec":       16.5,
 	})
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, bridgeURL, bytes.NewReader(body))
 	if err != nil {

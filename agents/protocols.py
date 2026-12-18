@@ -51,7 +51,19 @@ class A2ADispatchTracker:
         self._waiters.setdefault(peer_address.strip(), []).append(fut)
         return fut
 
-    def resolve_if_waiting(self, sender_address: str, text: str) -> bool:
+    def resolve_if_waiting(self, sender_address: str, text: str, *, has_end_session: bool = False) -> bool:
+        cleaned = text.strip()
+        if not has_end_session and len(cleaned) < 130:
+            lower = cleaned.lower().rstrip(".…! ")
+            if lower in (
+                "reading your message",
+                "thinking",
+                "working on it",
+                "processing",
+                "analyzing",
+                "one moment",
+            ) or "this usually takes about" in lower:
+                return False
         queue = self._waiters.get(sender_address.strip())
         if not queue:
             return False
@@ -143,11 +155,16 @@ def build_chat_protocol(
         )
 
         prompt = extract_user_text(msg)
+        has_end = any(isinstance(c, EndSessionContent) for c in msg.content)
 
         # If PactBroker is awaiting an A2A specialist response from `sender`, resolve the pending future
         # immediately rather than treating the peer's answer as a recursive clearinghouse user request.
-        if a2a_tracker is not None and prompt and a2a_tracker.resolve_if_waiting(sender, prompt):
-            return
+        if a2a_tracker is not None and prompt:
+            if a2a_tracker.resolve_if_waiting(sender, prompt, has_end_session=has_end):
+                return
+            if sender.strip() in a2a_tracker._waiters:
+                # Transient status message ("Reading your message...") while waiter is still active; ignore and keep waiting.
+                return
 
         if not prompt:
             has_start = any(isinstance(c, StartSessionContent) for c in msg.content)
@@ -232,7 +249,7 @@ async def query_remote_chat_uagent(
             error="refusing recursive self-query to broker address",
         )
 
-    timeout = max(1.5, min(float(req.timeout_sec or 7.0), 12.0))
+    timeout = max(1.5, min(float(req.timeout_sec or 14.0), 20.0))
     resolver: Resolver
     if req.endpoint_override.strip():
         resolver = RulesBasedResolver({target: req.endpoint_override.strip()})
@@ -243,7 +260,6 @@ async def query_remote_chat_uagent(
         timestamp=datetime.now(timezone.utc),
         msg_id=uuid4(),
         content=[
-            StartSessionContent(type="start-session"),
             TextContent(type="text", text=prompt),
         ],
     )
