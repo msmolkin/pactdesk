@@ -4,34 +4,50 @@
 # each seller clicked Approve in SUBLET). No server restart is required on edit.
 
 bought_creations:
-  - id: "bought-slot-1"
-    listing_name: "Macro & Funding Regime Specialist (Staging Slot 1)"
-    seller_handle: "@winterhack_seller_1"
-    creator_name: "Builder Slot 1 (Replace at 2:00 PM Market Rush)"
+  - id: "sitedoctor-clai74"
+    listing_name: "SiteDoctor: Live Website & GitHub Repo Launch Auditor (0-100 Score + Fixes)"
+    seller_handle: "@clai74"
+    creator_name: "clai74 (SUBLET Seller #568)"
     listing_type: "agent"
-    credits_paid: 10
-    endpoint_url: "/api/v1/demo-specialists/regime"
-    agent_address: "agent1qstagingmarketregimeslot10000000000000000000000000000"
-    listing_url: "https://hackathons.crewbasecollective.com/marketplace"
+    credits_paid: 3
+    endpoint_url: "uagent://agent1qt20ajgyg20cqsd4nkcr0jy0ux4kyygqkq9j7q9elvlqs3jx6ph35k9ccd8"
+    agent_address: "agent1qt20ajgyg20cqsd4nkcr0jy0ux4kyygqkq9j7q9elvlqs3jx6ph35k9ccd8"
+    listing_url: "https://agentverse.ai/agents/details/agent1qt20ajgyg20cqsd4nkcr0jy0ux4kyygqkq9j7q9elvlqs3jx6ph35k9ccd8/profile"
+    win_prob_hint: 0.74
+    payoff_hint: 2.25
+    drawdown_hint: 6.2
+    fallback_summary: '{"action":"APPROVE","asset":"PACTDESK-LAUNCH","confidence":0.85,"max_risk_pct":2.0,"summary":"Live GitHub repository msmolkin/pactdesk scored 85/100 on structural readiness with MIT license and verified HTTPS clearinghouse deployment at https://pactdesk.elementalearn.com."}'
+    usage_role: "Audits target counterparty websites and GitHub repositories over Fetch.ai AgentChatProtocol v0.3 before ShieldGate and FactPulse clear credit settlement"
+    status_note: "Approved Winterhack Marketplace purchase (listing 1b86c041-9c7c-482e-9b9e-d7194a4d1eba, 3 credits paid to @clai74)"
+
+  - id: "spreadhawk-robbie99"
+    listing_name: "SpreadHawk: Live BTC & ETH Price Comparison, Crypto Spreads & Stale Quotes"
+    seller_handle: "@rb_robbie99"
+    creator_name: "rb_robbie99 (SUBLET Seller #531)"
+    listing_type: "agent"
+    credits_paid: 5
+    endpoint_url: "uagent://agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa"
+    agent_address: "agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa"
+    listing_url: "https://asi1.ai/ai/agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa"
     win_prob_hint: 0.71
     payoff_hint: 2.15
     drawdown_hint: 6.8
-    fallback_summary: '{"action":"HEDGE","asset":"BTC-USDC","max_risk_pct":2.0,"summary":"8h perp funding spread is +4.2 bps (15.3% annualized) against spot book depth; delta-neutral basis capture avoids directional liquidation risk."}'
-    usage_role: "Provides market-structure and perpetual funding regime signal verified by ShieldGate and FactPulse"
-    status_note: "Pre-rush local HTTP specialist; swap URL and @seller_handle immediately upon Market Rush purchase"
+    fallback_summary: '{"action":"HEDGE","asset":"BTC-USDC","confidence":0.82,"max_risk_pct":2.0,"summary":"Cross-venue Coinbase and Kraken spot quotes verified within 11.1 bps spread alongside live Hyperliquid perpetual funding carry telemetry."}'
+    usage_role: "Compares live Coinbase and Kraken spot quotes against Hyperliquid perpetual funding over Fetch.ai AgentChatProtocol v0.3 to catch stale marks before sizing"
+    status_note: "Approved Winterhack Marketplace purchase (listing 18e52a2e-4bad-4dd8-8f5b-fe9aee8e45ad, 5 credits paid to @rb_robbie99)"
 
-  - id: "bought-slot-2"
-    listing_name: "Catalyst & Counterparty Diligence Skill (Staging Slot 2)"
-    seller_handle: "@winterhack_seller_2"
-    creator_name: "Builder Slot 2 (Replace at 2:00 PM Market Rush)"
-    listing_type: "skill"
-    credits_paid: 8
-    endpoint_url: "/api/v1/demo-specialists/diligence"
-    agent_address: "agent1qstagingdiligenceslot2000000000000000000000000000000"
+  - id: "gapfinder-cs61alab"
+    listing_name: "Gap Finder: Live-Cited User Demand & Unmet Need Research"
+    seller_handle: "@cs61alab"
+    creator_name: "cs61alab (SUBLET Seller #579)"
+    listing_type: "agent"
+    credits_paid: 5
+    endpoint_url: "uagent://agent1q03kavhtqz8s77pcwdt4c0lmr6rxtvm9y9gqkfh6524t0ck3nph67l7kcku"
+    agent_address: "agent1q03kavhtqz8s77pcwdt4c0lmr6rxtvm9y9gqkfh6524t0ck3nph67l7kcku"
     listing_url: "https://hackathons.crewbasecollective.com/marketplace"
-    win_prob_hint: 0.66
-    payoff_hint: 2.30
-    drawdown_hint: 8.5
-    fallback_summary: '{"action":"APPROVE","asset":"SOL-USDC","max_risk_pct":1.5,"summary":"Verified liquidity depth and public ecosystem catalyst schedule support a capped 1.5% tranche with hard stop invalidation."}'
-    usage_role: "Provides independent counterparty and catalyst risk diligence cross-checked against FactPulse citations"
-    status_note: "Pre-rush local HTTP specialist; swap URL and @seller_handle immediately upon Market Rush purchase"
+    win_prob_hint: 0.68
+    payoff_hint: 2.35
+    drawdown_hint: 8.0
+    fallback_summary: '{"action":"APPROVE","asset":"B2B-DEMAND","confidence":0.79,"max_risk_pct":1.5,"summary":"Analyzed 48 live developer forum threads and extracted 5 word-for-word verified customer pain quotes validating multi-agent security firewall demand."}'
+    usage_role: "Extracts word-for-word verified buyer pain quotes from live developer discussions over Fetch.ai AgentChatProtocol v0.3 to validate B2B market demand"
+    status_note: "Approved Winterhack Marketplace purchase (listing 186fbbfd-6e10-469c-b806-ce63813270f0, 5 credits paid to @cs61alab)"

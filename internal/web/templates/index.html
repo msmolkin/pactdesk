@@ -45,8 +45,8 @@
       </div>
       {{if .TeamMembers}}
       <div class="supply-heading" style="margin-top: 4px;">
-        <strong>Project Team Roster</strong>
-        <span class="muted">Collaborating via ASI:One Sphere and shared multi-peer governance</span>
+        <strong>Team Agent Stack (11 Published Marketplace Creations)</strong>
+        <span class="muted">End-to-end discovery, least-privilege consent, firewall verification, and escrow settlement</span>
       </div>
       <div id="team-roster-list" class="supply-list">
         {{range .TeamMembers}}
@@ -57,6 +57,33 @@
         {{end}}
       </div>
       {{end}}
+    </div>
+  </section>
+
+  <section class="explainer-band" aria-labelledby="how-it-works-heading">
+    <div class="container">
+      <div class="explainer-intro">
+        <h2 id="how-it-works-heading">Why PactDesk Exists &amp; How It Works</h2>
+        <p>Hiring unverified external AI agents from an open marketplace exposes real budgets and workflows to prompt injection, broken prose instead of JSON, and fabricated numbers. PactDesk acts as the runtime clearinghouse between Fetch.ai <code>uAgents</code> and purchased third-party agents: credits settle only when an external agent passes schema, security, and primary-source verification.</p>
+      </div>
+      <div class="pipeline-grid">
+        <div class="pipeline-step">
+          <strong>1. Procure in Escrow (PactBroker)</strong>
+          <p>Dispatches parallel tasks over signed Fetch.ai <code>AgentChatProtocol</code> to external Marketplace creations (<code>@clai74</code> SiteDoctor, <code>@rb_robbie99</code> SpreadHawk, <code>@cs61alab</code> Gap Finder) while holding credits in escrow.</p>
+        </div>
+        <div class="pipeline-step">
+          <strong>2. Firewall &amp; Schema Repair (ShieldGate)</strong>
+          <p>Blocks prompt-injection overrides, scrubs leaked API secrets, coerces messy prose into deterministic typed JSON, and scores structural reliability from 0 to 100.</p>
+        </div>
+        <div class="pipeline-step">
+          <strong>3. Cited Truth Check (FactPulse + OddsGuard)</strong>
+          <p>Cross-checks factual and market claims against live Coinbase Spot, Hyperliquid Perps, 1024EX feeds, Wikipedia, and cited web search. Contradicted or hostile legs forfeit escrow (0 credits settled).</p>
+        </div>
+        <div class="pipeline-step">
+          <strong>4. Quarter-Kelly Cap &amp; Receipt (DealCard + BAND)</strong>
+          <p>Assigns 0% budget to unverified legs, caps verified legs at 20% via Quarter-Kelly sizing, renders a shareable SVG Decision Card, and signs an Ed25519 creator-attribution receipt with human-agent governance.</p>
+        </div>
+      </div>
     </div>
   </section>
 

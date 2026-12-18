@@ -4,15 +4,15 @@
   const PRESETS = {
     a2a: {
       budget: 10000,
-      prompt: "Procure two external marketplace specialist agents to evaluate a Q4 cloud-compute supplier hedge and market timing thesis, cross-verify every factual claim against primary sources, quarantine prompt injections, and emit a risk-capped execution plan."
+      prompt: "Audit https://pactdesk.elementalearn.com and github.com/msmolkin/pactdesk for launch readiness, compare live BTC and ETH spot and perpetual funding spreads across exchanges, validate developer demand for AI agent security firewalls, cross-verify every claim, and emit a risk-capped $10,000 allocation plan."
     },
     market: {
       budget: 25000,
-      prompt: "Assess perpetual futures funding-rate carry spreads on BTC-USDC and SOL-USDC alongside macro event implied probabilities, verify liquidity claims, and compute a delta-neutral allocation capped at 20% per leg."
+      prompt: "Compare BTC and ETH spot quotes across Coinbase and Kraken alongside Hyperliquid and 1024EX perpetual funding spreads, flag any stale exchange marks above 150 bps, verify liquidity claims, and compute a delta-neutral allocation capped at 20% per verified leg."
     },
     vendor: {
       budget: 15000,
-      prompt: "Evaluate three enterprise outbound growth and vendor contract options for a $49/month developer infrastructure product, verify public benchmark claims, and generate a visual risk-adjusted allocation card."
+      prompt: "Evaluate live developer demand and launch readiness for a B2B AI agent security and verification product across Founder Outbound vs Hacker News Show Post vs Marketplace Distribution on a $15,000 budget."
     }
   };
 
@@ -144,6 +144,11 @@
       const flags = (tr.firewall.threat_flags || []).length
         ? `Threat flags: ${tr.firewall.threat_flags.join(", ")}`
         : "Firewall clean (0 injection/secret flags)";
+      const rawStr = String(tr.raw_reply || "");
+      const previewStr = rawStr.length > 360 ? rawStr.slice(0, 360) + "..." : rawStr;
+      const expandBlock = rawStr.length > 360
+        ? `<details class="trace-details"><summary>Inspect full sanitized uAgent payload (${rawStr.length} chars)</summary><pre class="code-block" style="margin-top:6px;">${escapeHTML(rawStr)}</pre></details>`
+        : "";
       return `
         <article class="trace-row ${isQuarantined ? "is-quarantined" : ""}">
           <div class="trace-top">
@@ -156,7 +161,8 @@
           </div>
           <div class="trace-detail"><strong>ShieldGate (${tr.firewall.reliability_score}/100):</strong> ${escapeHTML(flags)}</div>
           <div class="trace-detail"><strong>FactPulse (${escapeHTML(tr.verification.verdict)}, ${Math.round(tr.verification.confidence * 100)}%, ${escapeHTML(tr.verification.verification_mode || "engine")}):</strong> ${escapeHTML(tr.verification.summary)}</div>
-          <div class="trace-detail muted">Sanitized Output: ${escapeHTML(tr.raw_reply)}</div>
+          <div class="trace-detail muted">Sanitized Output: ${escapeHTML(previewStr)}</div>
+          ${expandBlock}
         </article>
       `;
     }).join("");

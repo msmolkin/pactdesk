@@ -53,8 +53,8 @@ func TestEndToEndClearinghouseAndFaultQuarantine(t *testing.T) {
 		t.Fatalf("GET / status=%d", idxResp.StatusCode)
 	}
 	htmlStr := string(idxBody)
-	if !strings.Contains(htmlStr, "Marketplace Integrations") || !strings.Contains(htmlStr, "@winterhack_seller_1") {
-		t.Fatalf("expected Marketplace Creator Attribution in index HTML")
+	if !strings.Contains(htmlStr, "Marketplace Integrations") || !strings.Contains(htmlStr, "@clai74") || !strings.Contains(htmlStr, "@rb_robbie99") || !strings.Contains(htmlStr, "@cs61alab") {
+		t.Fatalf("expected Marketplace Creator Attribution for @clai74, @rb_robbie99, and @cs61alab in index HTML")
 	}
 	if strings.Contains(htmlStr, "\u2014") {
 		t.Fatalf("found forbidden em dash in index HTML")
@@ -79,14 +79,14 @@ func TestEndToEndClearinghouseAndFaultQuarantine(t *testing.T) {
 		t.Fatalf("decode run: %v", err)
 	}
 
-	if len(run.NodeTraces) != 3 {
-		t.Fatalf("expected 3 node traces (2 bought + 1 fault probe), got %d", len(run.NodeTraces))
+	if len(run.NodeTraces) != 4 {
+		t.Fatalf("expected 4 node traces (3 bought + 1 fault probe), got %d", len(run.NodeTraces))
 	}
 	if run.QuarantinedCount != 1 {
 		t.Fatalf("expected 1 quarantined leg, got %d", run.QuarantinedCount)
 	}
-	if run.TotalCreditsEscrowed != 30 || run.TotalCreditsSettled != 18 {
-		t.Fatalf("expected escrowed=30 settled=18 (12 withheld on rogue leg), got escrowed=%d settled=%d",
+	if run.TotalCreditsEscrowed != 25 || run.TotalCreditsSettled != 13 {
+		t.Fatalf("expected escrowed=25 settled=13 (12 withheld on rogue leg), got escrowed=%d settled=%d",
 			run.TotalCreditsEscrowed, run.TotalCreditsSettled)
 	}
 	if !run.SignatureValid {

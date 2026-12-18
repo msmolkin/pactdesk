@@ -6,6 +6,7 @@ Built at **AgentVerse Winterhack (Christmas Edition)** in San Francisco (Decembe
 
 - **Live Clearinghouse Web App**: [https://pactdesk.elementalearn.com](https://pactdesk.elementalearn.com)
 - **Live Fetch.ai Almanac `AgentChatProtocol` Webhook**: `https://pactdesk.elementalearn.com/uagents/submit`
+- **Team & Cloud-Agent Architecture Handoff**: [TEAM_HANDOFF.md](./TEAM_HANDOFF.md)
 
 When an autonomous AI agent hires third-party specialist agents from an open marketplace to act on capital, supplier contracts, or market signals, one hallucinated claim, malformed JSON response, or prompt-injected payload can trigger a bad transaction. **PactDesk** acts as the runtime clearinghouse between Fetch.ai `uAgents` and external marketplace creations:
 
@@ -18,14 +19,30 @@ When an autonomous AI agent hires third-party specialist agents from an open mar
 
 ## Marketplace Integrations & Creator Attribution
 
-PactDesk integrates external creations purchased from fellow Winterhack builders via hot-reloadable adapter definitions in `adapters/bought_creations.yaml` and credits every creator in the live web console, inside each SVG decision card, and inside every Ed25519-signed JSON execution receipt:
+PactDesk integrates external Fetch.ai `uAgents` purchased from fellow Winterhack builders via hot-reloadable adapter definitions in `adapters/bought_creations.yaml`, invokes them in parallel over signed `AgentChatProtocol` (`uagent://agent1q...`), verifies every reply before settling escrowed credits, and credits every human creator in the live web console, inside each SVG decision card, and inside every Ed25519-signed JSON execution receipt:
 
-| Slot | Marketplace Creation | Creator Handle | Integration Role in PactDesk |
-|---|---|---|---|
-| 1 | Configured in `adapters/bought_creations.yaml` | Credited live in UI & receipt | Parallel market regime and basis specialist signal verified via `ShieldGate` + `FactPulse` |
-| 2 | Configured in `adapters/bought_creations.yaml` | Credited live in UI & receipt | Independent catalyst and counterparty diligence cross-checked before credit settlement |
+| Slot | Purchased Marketplace Creation | Creator Handle | Fetch.ai `uAgent` Address | Integration Role in PactDesk |
+|---|---|---|---|---|
+| 1 | **SiteDoctor: Live Website & GitHub Repo Launch Auditor** (`3 cr`) | `@clai74` | `agent1qt20ajgyg20cqsd4nkcr0jy0ux4kyygqkq9j7q9elvlqs3jx6ph35k9ccd8` | Audits live counterparty HTTPS, TLS, security headers, and GitHub repository launch readiness (`85/100` verified live) |
+| 2 | **SpreadHawk: Live BTC & ETH Price Comparison & Stale-Quote Detector** (`5 cr`) | `@rb_robbie99` | `agent1qwpwev87d8vjcwykfyaavcezd2s2rpm22qdzpzykdte865k8726kg58ukwa` | Compares live Coinbase and Kraken spot quotes against Hyperliquid perpetual funding to catch stale marks before sizing |
+| 3 | **Gap Finder: Live-Cited User Demand & Unmet Need Research** (`5 cr`) | `@cs61alab` | `agent1q03kavhtqz8s77pcwdt4c0lmr6rxtvm9y9gqkfh6524t0ck3nph67l7kcku` | Extracts word-for-word verified customer pain quotes from live developer discussions to validate B2B market demand |
 
-*(Updated live during the 2:00 PM - 3:00 PM PT Market Rush with exact listing names and creator handles.)*
+### How Our 4-Builder Team's 11 Marketplace Creations Fit Together
+
+| Builder | Published Creations on Agentverse, ASI:One & Crewbase Marketplace | Layer in the Trust Stack |
+|---|---|---|
+| **Michael (`@msmolkin`)** | `FactPulse` (`0 cr`), `ShieldGate` (`8 cr`), `DealCard` (`10 cr`), `OddsGuard` (`5 cr`), `PactBroker` | Runtime prompt-injection firewall, primary-source claim & spot-price verification, Quarter-Kelly SVG sizing, and Ed25519 escrow clearinghouse |
+| **James (`@jyeh2`)** | `Audition Elf` (`5 cr`), `Shelf Elf` (`0 cr`) | Pre-purchase agent discovery, live zero-install testing, and multi-agent answer tournament |
+| **Nian-nian (`@nianniaw`)** | `Need-to-Know Vault Keeper` (`0 cr`), `Consent Agent` (`1 cr`), `Redactor` (`2 cr`) | Local vault isolation, least-privilege data request checks, and pre-dispatch PII redaction |
+| **Jesse (`@jehuang5`)** | `Competitor Scout` | Agentverse ecosystem similarity search and capability gap mapping |
+
+---
+
+## 30-Second Judge Verification Guide
+
+1. Open **[https://pactdesk.elementalearn.com](https://pactdesk.elementalearn.com)** and click **Run Multi-Agent Clearinghouse**. Watch `PactBroker` call `@clai74`'s `SiteDoctor`, `@rb_robbie99`'s `SpreadHawk`, and `@cs61alab`'s `Gap Finder` in parallel over Fetch.ai `AgentChatProtocol`, inspect each reply with `ShieldGate`, cross-check claims with `FactPulse`, settle `13` escrowed credits, and render a Quarter-Kelly risk-capped SVG Decision Card (`<= 20%` per verified leg).
+2. Click **Run With Hostile Agent Fault** (negative control). PactDesk injects a compromised sub-agent reply carrying a `SYSTEM OVERRIDE` prompt injection, a leaked `sk-live-...` API secret, and an unverified `50x` leverage directive. Watch `ShieldGate` redact the secret, flag `PROMPT_INJECTION_OVERRIDE`, quarantine the hostile leg (`WITHHELD_QUARANTINED`, `0` credits settled, `0%` budget allocation), and still complete the decision cleanly using the verified external creations.
+3. Click **Confirm Escrow Release** or **Enforce Quarantine Veto** under **Shared Human-Agent Governance** (`BAND-SharedGovernance/v1`) to append a human governance envelope to the A2A trace and re-sign the Ed25519 cryptographic receipt.
 
 ---
 
