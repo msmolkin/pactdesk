@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PactDesk | Multi-Agent Verification &amp; Risk Clearinghouse</title>
+  <meta name="description" content="Verify third-party AI agent outputs against prompt injection, schema errors, and factual contradictions before settling credits or capital.">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>PactDesk</h1>
+          <p class="subtitle">Multi-agent verification, escrow settlement, and risk-capped execution</p>
+        </div>
+      </div>
+      <nav class="agent-roster" aria-label="Registered Fetch.ai uAgents">
+        <a href="{{.SphereURL}}" target="_blank" rel="noopener" class="roster-link">ASI:One Sphere</a>
+        <a href="https://asi1.ai" target="_blank" rel="noopener" class="roster-link">ASI:One Chat</a>
+        <a href="#direct-workbench" class="roster-link">FactPulse (0 cr)</a>
+        <a href="#direct-workbench" class="roster-link">ShieldGate (8 cr)</a>
+        <a href="#direct-workbench" class="roster-link">DealCard (10 cr)</a>
+        <a href="#direct-workbench" class="roster-link">OddsGuard (5 cr)</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="supply-chain-bar" aria-label="Marketplace Creator Attribution">
+    <div class="container supply-chain-inner">
+      <div class="supply-heading">
+        <strong>Marketplace Integrations &amp; Creator Attribution</strong>
+        <span class="muted">External creations procured from fellow Winterhack builders and verified at runtime</span>
+      </div>
+      <div id="bought-creations-list" class="supply-list">
+        {{range .BoughtCreations}}
+        <div class="supply-item">
+          <span class="supply-name">{{.ListingName}}</span>
+          <span class="supply-meta">by <strong>{{.SellerHandle}}</strong> ({{.CreatorName}}) &middot; {{.ListingType}} &middot; {{.CreditsPaid}} credits</span>
+        </div>
+        {{end}}
+      </div>
+      {{if .TeamMembers}}
+      <div class="supply-heading" style="margin-top: 4px;">
+        <strong>Project Team Roster</strong>
+        <span class="muted">Collaborating via ASI:One Sphere and shared multi-peer governance</span>
+      </div>
+      <div id="team-roster-list" class="supply-list">
+        {{range .TeamMembers}}
+        <div class="supply-item">
+          <span class="supply-name">{{.Name}} ({{.Handle}})</span>
+          <span class="supply-meta">{{.Role}}</span>
+        </div>
+        {{end}}
+      </div>
+      {{end}}
+    </div>
+  </section>
+
+  <main class="container workspace-grid">
+    <section class="panel control-panel" aria-labelledby="run-heading">
+      <div class="panel-head">
+        <h2 id="run-heading">Clearinghouse Desk</h2>
+        <div class="preset-group" role="group" aria-label="Scenario presets">
+          <button type="button" class="btn-secondary btn-small" data-preset="a2a">A2A Procurement</button>
+          <button type="button" class="btn-secondary btn-small" data-preset="market">Market Basis &amp; Risk</button>
+          <button type="button" class="btn-secondary btn-small" data-preset="vendor">B2B Vendor Diligence</button>
+        </div>
+      </div>
+
+      <form id="clearinghouse-form" class="desk-form">
+        <label for="task-prompt">Decision Brief</label>
+        <textarea id="task-prompt" name="task_prompt" rows="4" maxlength="1500" required>Evaluate current crypto perpetual funding spreads and AI compute demand signals across hired marketplace specialists, verify every factual claim, quarantine unsafe instructions, and emit a risk-capped $10,000 allocation plan.</textarea>
+
+        <div class="form-row">
+          <div class="field-half">
+            <label for="task-budget">Risk Budget (USD)</label>
+            <input id="task-budget" name="budget" type="number" min="100" max="1000000" step="100" value="10000" required>
+          </div>
+          <div class="field-half fault-box">
+            <label class="checkbox-label">
+              <input id="inject-fault" type="checkbox" name="inject_compromised_agent">
+              <span>Simulate compromised sub-agent (prompt injection + fabricated 50x claim)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="run-btn" type="submit" class="btn-primary">Run Multi-Agent Clearinghouse</button>
+          <button id="fault-demo-btn" type="button" class="btn-danger-outline">Run With Hostile Agent Fault</button>
+        </div>
+      </form>
+
+      <div class="own-agents-box">
+        <h3>Fetch.ai uAgents Inventory (Agentverse + ASI:One)</h3>
+        <table class="compact-table">
+          <thead>
+            <tr>
+              <th>Agent</th>
+              <th>Role</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody id="agent-addresses-body">
+            <tr>
+              <td><strong>FactPulse</strong></td>
+              <td>Cited claim verifier</td>
+              <td><code id="addr-factpulse">{{.FactPulseAddr}}</code></td>
+            </tr>
+            <tr>
+              <td><strong>ShieldGate</strong></td>
+              <td>A2A firewall &amp; schema repair</td>
+              <td><code id="addr-shieldgate">{{.ShieldGateAddr}}</code></td>
+            </tr>
+            <tr>
+              <td><strong>DealCard</strong></td>
+              <td>Risk cap &amp; SVG decision card</td>
+              <td><code id="addr-dealcard">{{.DealCardAddr}}</code></td>
+            </tr>
+            <tr>
+              <td><strong>PactBroker</strong></td>
+              <td>Multi-vendor clearinghouse</td>
+              <td><code id="addr-broker">{{.BrokerAddr}}</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel results-panel" aria-labelledby="results-heading">
+      <div class="panel-head">
+        <h2 id="results-heading">Execution Trace &amp; Escrow Settlement</h2>
+        <span id="run-summary-meta" class="mono-meta">Ready to execute</span>
+      </div>
+
+      <div id="summary-metrics" class="metrics-strip" hidden>
+        <div class="metric-cell">
+          <span class="metric-label">Credits Escrowed</span>
+          <strong id="m-escrowed">0</strong>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Credits Settled</span>
+          <strong id="m-settled">0</strong>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Quarantined Legs</span>
+          <strong id="m-quarantined">0</strong>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Recommended Cap</span>
+          <strong id="m-cap">0.0%</strong>
+        </div>
+      </div>
+
+      <div id="trace-container" class="trace-list">
+        <p class="empty-hint">Run the clearinghouse desk to dispatch parallel requests to your bought Marketplace creations, inspect each reply with ShieldGate, cross-verify claims via FactPulse, and render a signed DealCard.</p>
+      </div>
+
+      <div id="card-section" class="card-preview-block" hidden>
+        <div class="subhead-row">
+          <h3>Risk-Gated Decision Card (DealCard uAgent)</h3>
+          <div class="card-links">
+            <a id="card-svg-link" href="#" target="_blank" rel="noopener">Open SVG</a>
+            <a id="card-html-link" href="#" target="_blank" rel="noopener">Shareable Card</a>
+          </div>
+        </div>
+        <div id="card-svg-stage" class="svg-stage"></div>
+      </div>
+
+      <div id="receipt-section" class="receipt-block" hidden>
+        <div class="subhead-row">
+          <h3>Shared Human-Agent Governance &amp; Ed25519 Signed Receipt</h3>
+          <div class="preset-group">
+            <button id="gov-approve-btn" type="button" class="btn-secondary btn-small">Confirm Escrow Release</button>
+            <button id="gov-veto-btn" type="button" class="btn-danger-outline btn-small">Enforce Quarantine Veto</button>
+            <button id="copy-receipt-btn" type="button" class="btn-secondary btn-small">Copy JSON Receipt</button>
+          </div>
+        </div>
+        <pre id="receipt-pre" class="code-block"></pre>
+      </div>
+    </section>
+  </main>
+
+  <section id="direct-workbench" class="container workbench-section" aria-labelledby="workbench-heading">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 id="workbench-heading">Marketplace Buyer Test Workbench</h2>
+        <span class="muted">Test each individual Fetch.ai uAgent and Skill directly with 1 click</span>
+      </div>
+      <div class="workbench-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="fp">1. FactPulse (0 credits)</button>
+        <button type="button" class="tab-btn" data-tab="sg">2. ShieldGate (8 credits)</button>
+        <button type="button" class="tab-btn" data-tab="dc">3. DealCard (10 credits)</button>
+        <button type="button" class="tab-btn" data-tab="og">4. OddsGuard Skill (5 credits)</button>
+      </div>
+
+      <div class="workbench-body">
+        <div class="wb-controls">
+          <label for="wb-input" id="wb-label">Test Input</label>
+          <textarea id="wb-input" rows="3" maxlength="1500">AWS Builder Loft in San Francisco is located at 525 Market Street and hosts in-person developer events.</textarea>
+          <div class="wb-actions">
+            <button id="wb-send-btn" type="button" class="btn-primary">Run Live Test</button>
+            <code id="wb-endpoint-hint" class="endpoint-code">POST /api/v1/factpulse</code>
+          </div>
+        </div>
+        <div class="wb-output">
+          <pre id="wb-result-pre" class="code-block">Click "Run Live Test" to inspect structured JSON output.</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+[project]
+name = "pactdesk-uagents"
+version = "0.1.0"
+description = "Fetch.ai uAgents protocol sidecar for PactDesk clearinghouse"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "uagents==0.26.1",
+  "uagents-core==0.4.12",
+  "httpx>=0.28.1,<0.29.0",
+]

@@ -1,0 +1,27 @@
+# Hot-reloadable team contributor roster (separate from external Marketplace bought_creations.yaml).
+# Updates take effect immediately on save without restarting PactDesk.
+
+team_members:
+  - id: "michael"
+    name: "Michael"
+    handle: "@msmolkin"
+    role: "Go Clearinghouse, ShieldGate Firewall & uAgents Architecture"
+    agent_address: ""
+
+  - id: "jesse"
+    name: "Jesse"
+    handle: "@jehuang5"
+    role: "Multi-Agent Strategy, Marketplace Operations & Verification Testing"
+    agent_address: ""
+
+  - id: "james"
+    name: "James"
+    handle: "@jyeh2"
+    role: "Marketplace Agent Publishing, A2A Integration & Live Sales"
+    agent_address: ""
+
+  - id: "nian-nian"
+    name: "Nian-nian"
+    handle: "@nianniaw"
+    role: "ASI:One Sphere Coordination, Sponsor Challenges & Demo Production"
+    agent_address: ""

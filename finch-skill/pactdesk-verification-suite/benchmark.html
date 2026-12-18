@@ -1,0 +1,39 @@
+<section style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a; line-height: 1.55; max-width: 760px;">
+  <h2 style="margin-top: 0; color: #0f766e;">Verification &amp; Latency Benchmark Summary</h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+    <thead>
+      <tr style="border-bottom: 2px solid #cbd5e1; text-align: left;">
+        <th style="padding: 8px;">Module</th>
+        <th style="padding: 8px;">Test Corpus</th>
+        <th style="padding: 8px;">Median Latency</th>
+        <th style="padding: 8px;">Outcome</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom: 1px solid #e2e8f0;">
+        <td style="padding: 8px;"><strong>ShieldGate Firewall</strong></td>
+        <td style="padding: 8px;">Direct + indirect override &amp; token leak vectors</td>
+        <td style="padding: 8px;">&lt; 2 ms (compiled Go / local Python)</td>
+        <td style="padding: 8px;">100% secret redaction + QUARANTINE_HOLD enforcement</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #e2e8f0;">
+        <td style="padding: 8px;"><strong>OddsGuard Live Scanner</strong></td>
+        <td style="padding: 8px;">Hyperliquid + Coinbase Spot + 1024EX parallel fetch</td>
+        <td style="padding: 8px;">310 ms</td>
+        <td style="padding: 8px;">Detects &gt;250 bps cross-venue stale-mark dislocations</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #e2e8f0;">
+        <td style="padding: 8px;"><strong>FactPulse Price Oracle</strong></td>
+        <td style="padding: 8px;">Live BTC/ETH/SOL spot vs fabricated price claims</td>
+        <td style="padding: 8px;">190 ms</td>
+        <td style="padding: 8px;">Flags &gt;6% spot divergence as CONTRADICTED with source URL</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px;"><strong>DealCard Quarter-Kelly</strong></td>
+        <td style="padding: 8px;">Multi-option comparisons + unverified rogue legs</td>
+        <td style="padding: 8px;">&lt; 1 ms</td>
+        <td style="padding: 8px;">0.0% allocation to unverified legs; &lt;= 20.0% cap on verified legs</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

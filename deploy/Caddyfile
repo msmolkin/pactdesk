@@ -1,0 +1,14 @@
+# Replace {$PACTDESK_DOMAIN} with the dedicated public HTTPS hostname on deployment.
+{$PACTDESK_DOMAIN} {
+    encode zstd gzip
+
+    # Expose ONLY /uagents/submit externally so internal loopback A2A bridge routes remain private.
+    handle /uagents/submit {
+        uri strip_prefix /uagents
+        reverse_proxy 127.0.0.1:8101
+    }
+
+    handle {
+        reverse_proxy 127.0.0.1:8088
+    }
+}

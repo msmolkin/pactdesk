@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+*private_keys*.json
+agent1q*_data.json
+.uagents/
+bin/
+dist/
+data/
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
