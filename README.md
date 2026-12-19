@@ -5,6 +5,7 @@
 Built at **AgentVerse Winterhack (Christmas Edition)** in San Francisco (December 18, 2026) by `@msmolkin`, `@jehuang5`, `@jyeh2`, and `@nianniaw`.
 
 - **Live Clearinghouse Web App**: [https://pactdesk.elementalearn.com](https://pactdesk.elementalearn.com)
+- **Live 1080p Demo Videos (Master + Finch 70s + Silent Stage Cut)**: [https://pactdesk.elementalearn.com/demo/](https://pactdesk.elementalearn.com/demo/)
 - **Live Fetch.ai Almanac `AgentChatProtocol` Webhook**: `https://pactdesk.elementalearn.com/uagents/submit`
 - **Team & Cloud-Agent Architecture Handoff**: [TEAM_HANDOFF.md](./TEAM_HANDOFF.md)
 

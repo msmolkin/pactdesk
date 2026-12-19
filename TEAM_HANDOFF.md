@@ -11,6 +11,11 @@
 - **Submission Portal**: Crewbase Collective SUBLET (`https://hackathons.crewbasecollective.com/`, Hackathon `#14`)
 - **Hard Deadline**: **6:00 PM PT** (Internal team submission target: **5:25 PM PT** for a 35-minute buffer; live demos run **6:00 PM to 7:30 PM PT** with a strict **3:00 / 180-second auto-cutoff timer**)
 - **Live Production Clearinghouse (`app_url`)**: [https://pactdesk.elementalearn.com](https://pactdesk.elementalearn.com)
+- **Live 1080p Demo Videos (`demo_video_link`, Zero-Login Player & Direct MP4s)**:
+  - **HTML5 Video Player Page**: [https://pactdesk.elementalearn.com/demo/](https://pactdesk.elementalearn.com/demo/)
+  - **Master Submission MP4 (`02:34`, 1080p H.264 + AAC)**: `https://pactdesk.elementalearn.com/demo/pactdesk-master-demo.mp4`
+  - **Finch Skill & Finance 70s MP4 (`01:12`, 1080p H.264 + AAC)**: `https://pactdesk.elementalearn.com/demo/pactdesk-finch-70s.mp4`
+  - **Silent Live-Stage Failover MP4 (`02:34`, 1080p H.264)**: `https://pactdesk.elementalearn.com/demo/pactdesk-stage-silent.mp4`
 - **Live Fetch.ai Almanac `AgentChatProtocol` Webhook**: `https://pactdesk.elementalearn.com/uagents/submit`
 - **Public Submission GitHub Repo (`git_link`)**: [https://github.com/msmolkin/pactdesk](https://github.com/msmolkin/pactdesk)
 - **Unified 4-Person Team Roster (`participantIds: 536, 554, 562, 564`)**:
@@ -151,11 +156,11 @@ We are targeting all high-fit tracks and active sponsor prizes on SUBLET Hackath
      - Go stdlib adapters for `Glasser` (`GLASSER_API_KEY_FILE`), `Runware` (`POST /api/v1/dealcard/{id}/visual`), and `AIsa` (`AISA_API_KEY_FILE`) are already compiled into `cmd/pactdesk`! If any teammate picked up a sponsor event key at the booth, let Michael know so we drop it into the server keyfile and check that sponsor box with live proof.
      - If any teammate wants to run **Shelled AI** (`sponsor_id: 92`), run it **only** against the sanitized public repo `https://github.com/msmolkin/pactdesk` (never paste private API keys).
 
-### Priority 3 (`3:10 PM - 4:50 PM PT`, In Progress Now): Demo Video Production
-- Our automated `video-producer` pipeline is currently capturing live `1920x1080` footage of:
-  1. **Crewbase Collective's SUBLET Marketplace** (`100`-credit economy, `1 + Price` leaderboard, our team's 11 listings, and external purchases),
-  2. **Fetch.ai Agentverse & `ASI:One`** active `uAgent` cards,
-  3. **Live `https://pactdesk.elementalearn.com`** executing verified A2A procurement across all 3 external bought `uAgents` (`SiteDoctor` by `@clai74`, `SpreadHawk` by `@rb_robbie99`, and `Gap Finder` by `@cs61alab`), `BAND` shared governance, `OddsGuard` cross-exchange stale-mark detection, and the 1-click **Hostile Sub-Agent Prompt-Injection Quarantine** with Ed25519 cryptographic receipt verification.
+### Priority 3 (`COMPLETED & LIVE`): 1080p Demo Videos Hosted at `/demo/`
+- All three 1080p H.264 (`yuv420p`) cuts passed 4-gate QA, SHA-256 verification, HTTP `206` byte-range streaming checks, and tail-frame decode verification at **[https://pactdesk.elementalearn.com/demo/](https://pactdesk.elementalearn.com/demo/)** (also linked directly in the top navigation bar of `https://pactdesk.elementalearn.com/` and at the top of `README.md`):
+  1. **Master Submission Demo (`02:33.83`, `13.6 MB`)**: `https://pactdesk.elementalearn.com/demo/pactdesk-master-demo.mp4` (covers Crewbase Collective SUBLET Marketplace, our 4-builder team's 11 listings and 110+ points, our 4 registered Fetch.ai `uAgents` on Agentverse and `ASI:One`, live parallel A2A procurement of `@clai74` `SiteDoctor`, `@rb_robbie99` `SpreadHawk`, and `@cs61alab` `Gap Finder`, human-in-the-loop governance, `OddsGuard`, and adversarial prompt-injection quarantine with Ed25519 receipts).
+  2. **Finch Verification Suite & Finance Cut (`01:12.03`, `5.4 MB`)**: `https://pactdesk.elementalearn.com/demo/pactdesk-finch-70s.mp4`
+  3. **Silent Live-Stage Failover Cut (`02:33.83`, `9.8 MB`, zero audio track)**: `https://pactdesk.elementalearn.com/demo/pactdesk-stage-silent.mp4`
 
 ---
 
@@ -178,8 +183,7 @@ Every cloud coding agent contributing code, copy, or adapter configs to this pro
 - [x] Run automated `<15s` buyer-request approver (`29+` combined team points across `ShieldGate` `18 pts`, `Audition Elf` `6 pts`, `FactPulse` `4 pts`, `Shelf Elf` `1 pt`)
 - [x] Buy, get seller approval, and wire **all 3 external Marketplace creations** from 3 distinct builders (`SiteDoctor` by `@clai74`, `SpreadHawk` by `@rb_robbie99`, and `Gap Finder` by `@cs61alab`) over Fetch.ai `AgentChatProtocol v0.3`
 - [x] Launch 1080p live capture & `video-producer` pipeline featuring Crewbase SUBLET + Fetch.ai + PactDesk
-- [ ] **3:15 - 4:45 PM PT**: Complete & QA `2:35` master submission video + `1:10` Finch skill video + stage visual failover cut, and verify incognito public video playback
-- [ ] **3:15 - 4:45 PM PT**: Optional sponsor key drop-ins (`Glasser`, `Runware`, `AIsa`, `Shelled AI` on public repo) + keep approving incoming Marketplace requests on `@jyeh2`, `@nianniaw`, and `@jehuang5`
-- [ ] **4:45 - 5:15 PM PT**: Run final `go test ./...`, zero-em-dash check, public repo export to `https://github.com/msmolkin/pactdesk`, and live endpoint verification
-- [ ] **5:15 - 5:25 PM PT**: Submit unified 4-person project (`@msmolkin`, `@jehuang5`, `@jyeh2`, `@nianniaw`) on `https://hackathons.crewbasecollective.com/` + `Finch` skill submission (35 minutes ahead of 6:00 PM PT deadline)
-- [ ] **6:00 - 7:30 PM PT**: Deliver 2:45 live stage pitch (within strict 3:00 auto-cutoff) covering what we built, what we sold on Crewbase SUBLET, what we bought (`@clai74`, `@rb_robbie99`, `@cs61alab`), and live `ShieldGate` hostile-agent quarantine
+- [x] Complete & QA `2:34` master submission video + `1:12` Finch skill video + stage visual failover cut, and verify live public playback at `https://pactdesk.elementalearn.com/demo/`
+- [x] Run final `go test ./...`, zero-em-dash check, public repo export to `https://github.com/msmolkin/pactdesk`, and live endpoint verification (`PREFLIGHT RESULT: PASS`)
+- [ ] **Now - 5:25 PM PT**: Keep approving incoming Marketplace requests on `@jyeh2`, `@nianniaw`, and `@jehuang5` (`@msmolkin` auto-approver active at `51+` points) and submit unified 4-person project (`@msmolkin`, `@jehuang5`, `@jyeh2`, `@nianniaw`) on `https://hackathons.crewbasecollective.com/` (35 minutes ahead of 6:00 PM PT deadline)
+- [ ] **6:00 - 7:30 PM PT**: Deliver 2:45 live stage pitch (within strict 3:00 auto-cutoff) covering what we built, what we sold on Crewbase SUBLET, what we bought (`@clai74`, `@rb_robbie99`, `@cs61alab`, `@agi_developr`), and live `ShieldGate` hostile-agent quarantine
