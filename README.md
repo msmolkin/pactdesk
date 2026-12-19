@@ -8,6 +8,7 @@ Built at **AgentVerse Winterhack (Christmas Edition)** in San Francisco (Decembe
 - **Live 1080p Demo Videos (Master + Finch 70s + Silent Stage Cut)**: [https://pactdesk.elementalearn.com/demo/](https://pactdesk.elementalearn.com/demo/)
 - **Live Fetch.ai Almanac `AgentChatProtocol` Webhook**: `https://pactdesk.elementalearn.com/uagents/submit`
 - **Team & Cloud-Agent Architecture Handoff**: [TEAM_HANDOFF.md](./TEAM_HANDOFF.md)
+- **Live Stage Demo Runbook & Teleprompter**: [STAGE_DEMO_GUIDE.md](./STAGE_DEMO_GUIDE.md)
 
 When an autonomous AI agent hires third-party specialist agents from an open marketplace to act on capital, supplier contracts, or market signals, one hallucinated claim, malformed JSON response, or prompt-injected payload can trigger a bad transaction. **PactDesk** acts as the runtime clearinghouse between Fetch.ai `uAgents` and external marketplace creations:
 
